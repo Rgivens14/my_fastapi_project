@@ -1,4 +1,4 @@
-
+#Ignore this file. It is meant for manually checking small changes
 fruits = ["Apple", "Banana", "Cherry", "Dragonfruit", "Elderberry", "Fig", "Grape", "Honeydew"]
 
 
