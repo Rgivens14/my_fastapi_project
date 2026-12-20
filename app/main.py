@@ -1,6 +1,6 @@
-from fastapi import FASTAPI
-from lists.router import fruits
+from fastapi import FastAPI
+from app.routers import fruits
 
-app = FASTAPI(title="Fruit API")
+app = FastAPI(title="Fruit API")
 
 app.include_router(fruits.router)
