@@ -10,7 +10,7 @@ def create_fruit(fruit: FruitCreate):
 
 @router.get("/")
 def get_fruit(): #reads and returns the fruit
-    return services.get_fruits
+    return services.get_fruits()
 
 @router.put("/{fruit_index}")
 def update_fruit(fruit_index: int, fruit: FruitCreate):

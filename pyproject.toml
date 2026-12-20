@@ -8,4 +8,4 @@ dependencies = [
     "fastapi[standard]>=0.165.1",
 ]
 
-entrypoint = "main:app" #This tells fastapi where to find the entrypoint
+entrypoint = "app.main:app" #This tells fastapi where to find the entrypoint
