@@ -5,7 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.165.1",
+    "psycopg[binary]>=3.3.11",
+    "sqlalchemy>=2.1.10",
 ]
 
 entrypoint = "app.main:app" #This tells fastapi where to find the entrypoint
