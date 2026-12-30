@@ -1,14 +1,20 @@
-""" schemas.py
-(The Data Gatekeeper): Holds your Pydantic models (Bullet 1 of Week 2).
-Instead of passing raw strings like new_fruit: str,
-    you define the exact shape of the data coming in and going out (e.g., a fruit must have a name: str and a color: str). """
+from decimal import Decimal
+from pydantic import BaseModel, ConfigDict
 
-from pydantic import BaseModel
 
-class FruitCreate(BaseModel):
+class FruitBase(BaseModel):
     name: str
-    #Can add colors and other attributes here
+    price_per_lb: Decimal
+    stock_qty: int = 0
+    category_id: int | None = None
+    supplier_id: int | None = None
 
-class FruitResponse(BaseModel):
-    message : str
-    fruits: list[str]
+
+class FruitCreate(FruitBase):
+    pass
+
+
+class FruitResponse(FruitBase):
+    id: int
+
+    model_config = ConfigDict(from_attributes=True)
