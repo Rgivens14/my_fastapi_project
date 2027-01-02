@@ -37,3 +37,16 @@ def delete_fruit(fruit_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Fruit not found")
     db.delete(fruit)
     db.commit()
+
+@router.patch("/{fruit_id}", response_model=FruitResponse)
+def update_fruit(fruit_id: int, payload: FruitCreate, db: Session = Depends(get_db)):
+    fruit = db.get(Fruit, fruit_id)
+    if not fruit:
+        raise HTTPException(status_code=404, detail="Fruit not found")
+
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(fruit, key, value)
+
+    db.commit()
+    db.refresh(fruit)
+    return fruit
